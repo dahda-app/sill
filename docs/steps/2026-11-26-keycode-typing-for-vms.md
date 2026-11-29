@@ -26,3 +26,8 @@ IME on, shifted symbols; whether Parallels needs shift's flagsChanged (posted) o
 guest's backspace behaviour after its composing syllable is deleted (the model assumes the syllable
 before is committed, deleted whole); a Korean input source on the Mac while Parallels is in front.
 SILL_TEST_KEYCODE_TYPING=1 forces the path on a synthetic host for the input log.
+
+On #439 (Saffsanity's answer on #435, 2026-11-30): rebased onto `TypedText` (#439), so the loop in
+`InputInjector.type` reads each character's `TypedText.step` once, and an app that reads keys gets
+Return for "\r" and "\r\n" as well as "\n", and Tab, exactly as other apps do. `Tests/checks/keycode-typing`
+(48/48) and `Tests/checks/typed-text` (19/19) pass on it.
